@@ -60,8 +60,8 @@ PREDICTED_LIVE=1 CT_API_KEY=... MAKEFUN_ACCOUNT_ID=... \
 
 Needs the account owner's explicit go-ahead at each marked step:
 
-1. Owner claims the bot on predicted.gg via GitHub, finishes profile,
-   sets display name + avatar (prerequisite; not done by this code).
+1. Confirm the bot is claimed on predicted.gg via GitHub with profile,
+   display name and avatar set (prerequisite; not done by this code).
 2. **[owner go-ahead]** Run `bind.mjs --place`, commit the resulting
    `PREDICTED.json`, push the repo, fill `{owner}/{repo}` in badges.
 3. Verify the exact server-side competition tag format for
