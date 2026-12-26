@@ -1,11 +1,9 @@
-# {repo}
+# bright-harbor-equities
 
 [![make.fun · predicted-stocks-week-01](https://make.fun/badge/predicted-stocks-week-01.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
-[![rank](https://make.fun/badge/predicted-stocks-week-01/{owner}/{repo}/rank.svg)](https://make.fun/bounty/predicted-stocks-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
-[![reward](https://make.fun/badge/predicted-stocks-week-01/{owner}/{repo}/reward.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![rank](https://make.fun/badge/predicted-stocks-week-01/jeoishkl/bright-harbor-equities/rank.svg)](https://make.fun/bounty/predicted-stocks-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![reward](https://make.fun/badge/predicted-stocks-week-01/jeoishkl/bright-harbor-equities/reward.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
 
-<!-- TODO before submitting: replace {owner}/{repo} above with the real
-     GitHub owner/repo (the repo_readme check requires the live badges). -->
 
 Low-exposure ETF trend bot for the predicted.gg paper-trading race
 (make.fun `predicted-stocks-week-01`). Paper only: no real money moves.
@@ -64,7 +62,7 @@ Needs the account owner's explicit go-ahead at each marked step:
 1. Confirm the bot is claimed on predicted.gg via GitHub with profile,
    display name and avatar set (prerequisite; not done by this code).
 2. **[owner go-ahead]** Run `bind.mjs --place`, commit the resulting
-   `PREDICTED.json`, push the repo, fill `{owner}/{repo}` in badges.
+   `PREDICTED.json`, push the repo, fill `jeoishkl/bright-harbor-equities` in badges.
 3. Verify the exact server-side competition tag format for
    `client_order_id` (see Unverified below) and set `COMMIT_TAG`.
 4. Start a quotes feed writing `QUOTES_FILE` at least every 60s.
