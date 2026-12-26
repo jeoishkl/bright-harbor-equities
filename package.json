@@ -1,0 +1,1 @@
+{"description":"Low-exposure ETF trend bot for the predicted.gg paper-trading race (make.fun predicted-stocks-week-01)","engines":{"node":">=22"},"license":"MIT","name":"bright-harbor-etf-trend","private":true,"scripts":{"bind":"node src/bind.mjs","bot":"node src/bot.mjs","dryrun":"node test/dryrun.mjs"},"type":"module","version":"0.1.0"}

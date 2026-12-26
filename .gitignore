@@ -1,0 +1,4 @@
+.env
+bot-log.jsonl
+quotes.json
+node_modules/
