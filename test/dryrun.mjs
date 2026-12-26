@@ -78,8 +78,8 @@ console.log('gapDownDay2'.padEnd(12),
 assert(gap.fills >= 10 && gap.maxDD < 0.01 && gap.openQty < 0.01);
 
 // Tagged share: every bot order id carries the tag; plus 1 bind order.
-const id = clientOrderId('abc1234', '2026-12-28', 1, 'SPY', 'buy');
-assert(id.startsWith('abc1234-') && id.length <= 64);
+const id = clientOrderId('mf1.1362e18c', '2026-12-28', 1, 'SPY', 'buy');
+assert(id === 'mf1.1362e18c.1');
 assert(/^[A-Za-z0-9._:\-]{1,64}$/.test(id));
 
 // Bind nonce shape: mf1: + 40 lowercase base32 chars, deterministic.

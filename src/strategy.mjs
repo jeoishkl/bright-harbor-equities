@@ -142,12 +142,15 @@ export function newState() {
            fills: 0, seq: 0, rescueOpen: new Set() };
 }
 
-// client_order_id: every order carries the commit tag so tagged share
-// stays at 100% of bot orders (the one bind order is the only untagged
-// accepted order; >=10 tagged keeps share >= 10/11 > 0.8).
-// NOTE: exact server-side "competition tag format" is not published in
-// the requirements or openapi.json as of 2026-12-26; COMMIT_TAG is
-// configurable so the format can be corrected before going live.
+// client_order_id: official brief format mf1.<commit8>.<n> (verified
+// 2026-12-26 on the bounty page: "tagging every race order with
+// client_order_id mf1.<commit8>.<n>", >=80% of accepted orders tagged).
+// COMMIT_TAG must be exactly "mf1.<first 8 hex of submitted commit>".
+// The one bind order (mf1:<nonce>) is the only untagged accepted order;
+// >=10 tagged keeps share >= 10/11 > 0.8.
 export function clientOrderId(tag, date, seq, symbol, side) {
-  return `${tag}-${date.replaceAll('-', '')}-${seq}-${symbol}-${side}`.slice(0, 64);
+  if (!/^mf1\.[0-9a-f]{8}$/.test(tag)) {
+    throw new Error(`COMMIT_TAG must be mf1.<commit8>, got ${tag}`);
+  }
+  return `${tag}.${seq}`;
 }

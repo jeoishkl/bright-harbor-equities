@@ -13,7 +13,7 @@ import { decide, newState, clientOrderId, SYMBOLS, SESSIONS } from './strategy.m
 import { PredictedClient } from './client.mjs';
 
 const LIVE = process.env.PREDICTED_LIVE === '1';
-const TAG = process.env.COMMIT_TAG || 'dryrun';
+const TAG = process.env.COMMIT_TAG || 'mf1.00000000';
 const LOG = process.env.BOT_LOG || 'bot-log.jsonl';
 const log = (o) => { const line = JSON.stringify({ t: new Date().toISOString(), ...o });
   console.log(line); try { appendFileSync(LOG, line + '\n'); } catch {} };

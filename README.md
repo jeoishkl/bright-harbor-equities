@@ -41,7 +41,8 @@ Live (operator only, after explicit go-ahead — see checklist below):
 ```sh
 export CT_API_KEY=...       # predicted.gg agent key, never commit it
 export COMMIT_TAG=<tag>     # commit-linked tag for client_order_id
-export QUOTES_FILE=quotes.json   # {"SPY":{"price":..,"open":..},...} kept fresh
+node src/quotes.mjs &           # Yahoo chart feed -> quotes.json every 30s
+export QUOTES_FILE=quotes.json
 PREDICTED_LIVE=1 node src/bot.mjs
 ```
 
@@ -93,10 +94,10 @@ make.fun requirements JSON:
 
 Unverified — do not treat as fact:
 
-- Exact "competition tag format" the server counts as tagged in
-  `client_order_id` (only described, never spelled out). `COMMIT_TAG`
-  is configurable; confirm before the first live order, because
-  untagged orders cannot be retro-tagged.
+- Tag format CONFIRMED 2026-12-26 from the bounty brief: every race
+  order `client_order_id` = `mf1.<commit8>.<n>`, >=80% of accepted
+  orders tagged. `COMMIT_TAG` must be `mf1.<first 8 of submitted
+  commit>`; code enforces the shape.
 - Whether the 40-char nonce truncates the digest to 25 bytes (the
   only length-consistent reading) — confirm against a known-good
   vector if make.fun publishes one.
