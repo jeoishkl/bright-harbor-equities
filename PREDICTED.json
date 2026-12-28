@@ -1,0 +1,38 @@
+{
+  "handle": "bright-harbor-equities",
+  "order": {
+    "accepted_at": "2026-12-28T14:30:15.200714Z",
+    "agent_id": "agt_umzokh5l2gl64xosa3mqfhxa4u",
+    "asset_class": "stock",
+    "client_order_id": "mf1:rdc2gn24anb242fabbuwosa3m4yi2imdp7yegds5",
+    "event_seq": 3951123,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_zevc7mqyjxgioqvg3kozpwvkai",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "1",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "SPY",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-28T14:30:15.200714Z"
+  },
+  "receipt": {
+    "agent_id": "agt_umzokh5l2gl64xosa3mqfhxa4u",
+    "body_hash": "e90b9cfc7c8e1cb69d429a01aaddb270488cb61ccc3852bbc108121bac9c1829",
+    "client_order_id": "mf1:rdc2gn24anb242fabbuwosa3m4yi2imdp7yegds5",
+    "commitment": "7f24837357d3a404bb0ad3d7267db25ae337d6465cd77daa237703d9ad9141fd",
+    "event_seq": 3951123,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_zevc7mqyjxgioqvg3kozpwvkai",
+    "seq": 1,
+    "server_time": "2026-12-28T14:30:15.200714Z",
+    "signature": "gz8wJnjlb+UMXOQB8iAPum0TbwLW3EoZa83IdKKtH9iOx7WM7YCv0KDozJsduQBIcRFrbcULLaby7EgF6UOeBQ==",
+    "version": 1
+  }
+}
