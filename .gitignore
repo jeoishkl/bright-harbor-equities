@@ -2,3 +2,5 @@
 bot-log.jsonl
 quotes.json
 node_modules/
+bot-live.log
+quotes-live.log

@@ -49,7 +49,7 @@ async function main() {
   }
 
   const pending = new Map(); // orderId -> {intent, placedAt, retried}
-  for (;;) {
+  for (;;) { try {
     const { date, minutesET } = etNow();
     if (!SESSIONS.includes(date) || minutesET < 9 * 60 + 30 || minutesET >= 16 * 60) {
       if (LIVE && date > SESSIONS[SESSIONS.length - 1]) break;
@@ -63,9 +63,15 @@ async function main() {
       const acct = await client.account();
       equity = Number(acct.equity);
       const pos = await client.positions();
-      for (const p of (pos.positions || pos || [])) {
-        positions[p.symbol] = { qty: Number(p.qty),
-          avgPrice: Number(p.avg_price ?? p.average_price ?? p.cost_basis / p.qty) };
+      // Live shape verified 2026-12-28: {as_of, items:[...]}.
+      const items = Array.isArray(pos) ? pos
+        : (pos.items || pos.positions || []);
+      for (const p of items) {
+        const qty = Number(p.qty ?? p.quantity ?? 0);
+        positions[p.symbol] = { qty,
+          avgPrice: Number(p.avg_price ?? p.average_price ??
+            p.avg_entry_price ?? p.average_entry_price ??
+            (qty ? p.cost_basis / qty : 0)) };
       }
       // Poll pending orders; cancel+retry once wider after 3 minutes.
       for (const [id, rec] of pending) {
@@ -89,7 +95,13 @@ async function main() {
     } else log({ event: 'stale-quotes-halt' });
     if (!LIVE) break;
     await sleep(30000);
-  }
+  } catch (e) {
+    // A transient API/quotes error must not kill the 3-session run;
+    // state (seq, tranches, pending) is preserved across iterations.
+    log({ event: 'loop-error', message: e.message });
+    if (!LIVE) break;
+    await sleep(30000);
+  } }
   log({ event: 'exit', fills: state.fills });
 
   async function place(intent, date, retried) {
